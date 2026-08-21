@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#163d36">
+  <title>StayFlow · Homestay operations</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#dashboard" aria-label="StayFlow home"><span class="brand-mark">S</span><span>StayFlow<small>Homestay operations</small></span></a>
+      <nav id="nav">
+        <button data-view="dashboard" class="active"><span>⌂</span> Overview</button>
+        <button data-view="calendar"><span>▦</span> Bookings</button>
+        <button data-view="rates"><span>◇</span> Rate calendar</button>
+        <button data-view="tasks"><span>✓</span> Operations</button>
+        <button data-view="properties"><span>⌘</span> Properties</button>
+        <button data-view="reports"><span>↗</span> Reports</button>
+      </nav>
+      <div class="sidebar-foot"><div class="avatar">HT</div><div><strong>Hardi T.</strong><small>Administrator</small></div></div>
+    </aside>
+    <main>
+      <header class="topbar">
+        <button id="mobile-menu" class="icon-btn" aria-label="Open menu">☰</button>
+        <div><p class="eyebrow" id="today-label"></p><h1 id="page-title">Good afternoon</h1></div>
+        <div class="top-actions"><button class="ghost" id="export-btn">Export CSV</button><button class="primary" id="new-booking">＋ Add booking</button></div>
+      </header>
+      <section id="content" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <dialog id="booking-dialog">
+    <form method="dialog" id="booking-form">
+      <div class="dialog-head"><div><p class="eyebrow">Reservation</p><h2>Add a booking</h2></div><button type="button" class="icon-btn dialog-close">×</button></div>
+      <div class="form-grid">
+        <label>Property<select name="propertyId" required></select></label>
+        <label>Source<select name="source"><option>Airbnb</option><option>Agoda</option><option>Booking.com</option><option>Direct</option><option>Owner block</option></select></label>
+        <label>Guest name<input name="guest" required placeholder="Guest or block description"></label>
+        <label>Reservation number<input name="reference" placeholder="Optional"></label>
+        <label>Check-in<input name="checkIn" type="date" required></label>
+        <label>Check-out<input name="checkOut" type="date" required></label>
+        <label>Guests<input name="guests" type="number" min="1" value="2"></label>
+        <label>Gross amount (RM)<input name="gross" type="number" min="0" value="0"></label>
+        <label>Commission (RM)<input name="commission" type="number" min="0" value="0"></label>
+        <label>Status<select name="status"><option>Confirmed</option><option>Pending</option><option>Enquiry</option></select></label>
+        <label class="wide">Notes<textarea name="notes" rows="3" placeholder="Special requests or internal notes"></textarea></label>
+      </div>
+      <p id="booking-error" class="form-error"></p>
+      <div class="dialog-actions"><button type="button" class="ghost dialog-close">Cancel</button><button type="submit" value="default" class="primary">Save booking</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="rate-dialog">
+    <form method="dialog" id="rate-form">
+      <div class="dialog-head"><div><p class="eyebrow">Pricing</p><h2>Set master rate</h2></div><button type="button" class="icon-btn dialog-close">×</button></div>
+      <div class="form-grid">
+        <label>Property<select name="propertyId" required></select></label>
+        <label>Nightly rate (RM)<input name="amount" type="number" min="1" required></label>
+        <label>From<input name="start" type="date" required></label>
+        <label>Until<input name="end" type="date" required></label>
+        <label>Minimum stay<input name="minimumStay" type="number" min="1" value="1"></label>
+        <label>Note<input name="note" placeholder="Weekend, school holiday…"></label>
+      </div>
+      <div class="dialog-actions"><button type="button" class="ghost dialog-close">Cancel</button><button type="submit" value="default" class="primary">Create rate update</button></div>
+    </form>
+  </dialog>
+  <div id="toast" role="status"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
